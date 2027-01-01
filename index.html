@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AIC 集成工业基地 · 三维地图</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07101f; font-family: "Segoe UI", "PingFang SC", sans-serif; }
+  canvas { display: block; }
+  #hud {
+    position: fixed; top: 18px; left: 20px; z-index: 10; color: #d8f6ff;
+    background: rgba(8, 20, 36, .68); border: 1px solid rgba(0, 229, 255, .35);
+    backdrop-filter: blur(8px); padding: 14px 18px; border-radius: 8px; max-width: 340px;
+  }
+  #hud h1 { font-size: 16px; letter-spacing: 2px; margin: 0 0 6px; color: #5ef2ff; }
+  #hud p { font-size: 12px; line-height: 1.6; margin: 3px 0; color: rgba(216, 246, 255, .8); }
+  #cams { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+  #cams button {
+    background: rgba(0, 229, 255, .12); color: #8ef7ff; border: 1px solid rgba(0, 229, 255, .4);
+    border-radius: 4px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+  }
+  #cams button:hover { background: rgba(0, 229, 255, .3); }
+  .hide-hud #hud { display: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/build/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<div id="hud">
+  <h1>AIC // 集成工业基地 · 07 区</h1>
+  <p>左侧 <b style="color:#ffd166">黄色系</b>：固体运输（传送带 / 龙门吊 / 机械臂 / 料仓）</p>
+  <p>右下 <b style="color:#38f2ff">青色系</b>：液体运输（发光管路 / 储液球罐 / 泵站）</p>
+  <p>北侧 <b style="color:#ff9b54">橙色蒸汽</b>：气体运输（管廊 / 烟囱 / 冷却塔）</p>
+  <p>东侧：溪流河道与跨河输运管廊 · 鼠标拖动旋转视角</p>
+  <div id="cams">
+    <button data-cam="overview">全景俯瞰</button>
+    <button data-cam="core">核心近景</button>
+    <button data-cam="stream">溪流露台</button>
+    <button data-cam="pipes">液气管廊</button>
+  </div>
+</div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>
